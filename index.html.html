@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F0">
+<title>Gustavo & Melissa · Dois anos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@400;500&display=swap">
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root {
+--accent: #B08A4F;
+--accent-text: #7d5f2f;
+--accent-contrast: #ffffff;
+--marfim: #FBF7F0;
+--creme: #F4EDE1;
+--areia: #E9DDCB;
+--dourado: #B08A4F;
+--dourado-claro: #D8BE92;
+--texto: #3A3229;
+--texto-suave: #6e6150;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; }
+body {
+font-family: 'Cormorant Garamond', Georgia, serif;
+color: var(--texto);
+background:
+radial-gradient(ellipse at top, #fffdf8 0%, var(--marfim) 45%, var(--creme) 100%);
+background-attachment: fixed;
+min-height: 100vh;
+line-height: 1.7;
+font-size: 1.15rem;
+}
+body.locked { overflow: hidden; height: 100vh; }
+.jost { font-family: 'Jost', system-ui, sans-serif; }
+.etiqueta {
+font-family: 'Jost', system-ui, sans-serif;
+text-transform: uppercase;
+letter-spacing: 0.28em;
+font-size: 0.72rem;
+color: var(--texto-suave);
+}
+.etiqueta-dourada { color: var(--accent-text); }
+.script { font-family: 'Great Vibes', cursive; color: var(--accent-text); font-weight: 400; line-height: 1.2; }
+
+/* CAPA */
+#capa {
+position: fixed; inset: 0; z-index: 1000;
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+text-align: center; padding: 2rem 1.25rem;
+background: radial-gradient(circle at 50% 35%, #fffdf8 0%, var(--creme) 60%, var(--areia) 100%);
+transition: opacity 1s ease, visibility 1s ease;
+}
+#capa.sumir { opacity: 0; visibility: hidden; pointer-events: none; }
+#capa .data { margin-bottom: 1.2rem; }
+#capa .nomes {
+font-family: 'Great Vibes', cursive;
+font-size: clamp(3.2rem, 14vw, 6.5rem);
+color: var(--dourado);
+line-height: 1.1;
+margin: 0 0 0.6rem;
+}
+#capa .sub {
+font-style: italic; color: var(--texto-suave);
+font-size: clamp(1.1rem, 3.6vw, 1.35rem);
+max-width: 26rem; margin: 0 auto 2.2rem;
+}
+#capa .nota { font-size: 0.95rem; color: var(--texto-suave); margin-top: 1.2rem; font-style: italic; }
+
+/* Botões */
+.pilula {
+font-family: 'Jost', system-ui, sans-serif;
+display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+padding: 0.95rem 2rem; min-height: 48px;
+border: 1px solid var(--dourado); border-radius: 999px;
+background: transparent; color: var(--accent-text);
+text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.78rem;
+cursor: pointer; text-decoration: none;
+transition: background .35s ease, color .35s ease, transform .25s ease, box-shadow .35s ease;
+}
+.pilula:hover { background: var(--dourado); color: #fff; box-shadow: 0 8px 22px rgba(176,138,79,.25); }
+.pilula:active { transform: scale(.97); }
+.pilula.cheio { background: var(--dourado); color: #fff; }
+.pilula.cheio:hover { background: var(--accent-text); }
+.pilula:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible {
+outline: 2px solid var(--dourado); outline-offset: 3px;
+}
+.discreto {
+font-family: 'Jost', system-ui, sans-serif; background: none; border: none;
+color: var(--accent-text); font-size: 0.8rem; letter-spacing: 0.16em;
+text-transform: uppercase; cursor: pointer; padding: 0.6rem 0.4rem; min-height: 44px;
+}
+.discreto:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* HUD */
+#hud {
+position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+padding: 0.7rem 1rem; display: flex; justify-content: center; gap: 0.7rem;
+background: rgba(251,247,240,.78); backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(176,138,79,.18);
+opacity: 0; transform: translateY(-100%); transition: opacity .6s ease, transform .6s ease;
+padding-top: max(0.7rem, env(safe-area-inset-top));
+}
+#hud.visivel { opacity: 1; transform: none; }
+#hud button {
+width: 12px; height: 12px; border-radius: 50%; padding: 0;
+border: 1px solid var(--dourado); background: transparent; cursor: pointer;
+transition: all .35s ease; min-width: 12px; min-height: 12px;
+}
+#hud button.desvendado { background: var(--dourado-claro); }
+#hud button.ativo { background: var(--dourado); transform: scale(1.35); }
+#hud button.bloqueado { border-color: #d6cbb8; opacity: .45; cursor: not-allowed; }
+#hud button:disabled { cursor: not-allowed; }
+
+/* Música */
+#musica {
+position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+z-index: 900; display: flex; align-items: center; gap: .55rem;
+padding: .4rem .7rem .4rem .4rem; border-radius: 999px;
+background: rgba(255,253,248,.82); backdrop-filter: blur(10px);
+border: 1px solid rgba(176,138,79,.3); box-shadow: 0 6px 20px rgba(58,50,41,.12);
+opacity: 0; transform: translateY(20px); pointer-events: none;
+transition: opacity .6s ease, transform .6s ease;
+}
+#musica.visivel { opacity: 1; transform: none; pointer-events: auto; }
+#btnMusica {
+width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--dourado);
+background: var(--dourado); color: #fff; cursor: pointer; font-size: 1rem;
+display: inline-flex; align-items: center; justify-content: center;
+}
+#btnMusica:hover { background: var(--accent-text); }
+#volume { width: 84px; accent-color: var(--dourado); }
+
+/* Layout */
+main { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
+section.bloco { padding: 5.5rem 0 3rem; text-align: center; }
+section.bloco + section.bloco { border-top: 1px solid rgba(176,138,79,.14); }
+h1.titulo, h2.titulo {
+font-family: 'Cormorant Garamond', Georgia, serif;
+font-weight: 500; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15;
+margin: .8rem 0 1.2rem; color: var(--texto);
+}
+p { margin: 0 0 1.2rem; text-align: left; }
+.centro p { text-align: center; }
+.justificado p { text-align: justify; }
+.destaque {
+font-family: 'Great Vibes', cursive; color: var(--accent-text);
+font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.2; margin: 1rem 0 1.4rem;
+}
+.dm-cartao {
+max-width: 520px; margin: 2rem auto; padding: 1.1rem 1.1rem 1.2rem;
+background: #fffdf8; border: 1px solid rgba(176,138,79,.45); border-radius: 20px;
+box-shadow: 0 14px 34px rgba(58,50,41,.1); text-align: left;
+}
+.dm-cabecalho { display: flex; align-items: center; gap: .8rem; padding-bottom: .9rem; border-bottom: 1px solid rgba(176,138,79,.2); margin-bottom: 1rem; }
+.dm-avatar {
+width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+background: linear-gradient(135deg, #EBE3F2, #F6E3D6);
+display: inline-flex; align-items: center; justify-content: center;
+font-family: 'Jost', system-ui, sans-serif; font-size: 1.1rem; color: var(--texto);
+border: 1px solid rgba(176,138,79,.35);
+}
+.dm-titulo { display: flex; flex-direction: column; gap: .15rem; }
+.dm-titulo .etiqueta-dourada { font-size: .66rem; }
+.dm-titulo .dm-sub { font-family: 'Jost', system-ui, sans-serif; font-size: .72rem; color: var(--texto-suave); }
+.dm-corpo { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.dm-balao {
+max-width: 88%; padding: .9rem 1.1rem; border-radius: 20px 20px 4px 20px;
+background: linear-gradient(135deg, #F1EAF4, #F8E9DF);
+border: 1px solid rgba(176,138,79,.3);
+font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.18rem; line-height: 1.5; color: var(--texto);
+text-align: left;
+}
+.dm-enviada { font-family: 'Jost', system-ui, sans-serif; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave); }
+.dm-legenda { text-align: center; font-style: italic; color: var(--texto-suave); margin: .9rem 0 0; font-size: 1.05rem; }
+.badge {
+display: inline-block; margin-bottom: 1rem; padding: 6px 16px; border-radius: 999px;
+border: 1px solid rgba(176,138,79,.45); background: rgba(176,138,79,.14);
+font-family: 'Jost', system-ui, sans-serif; font-size: .68rem; letter-spacing: .18em;
+text-transform: uppercase; color: var(--accent-text);
+}
+.hl { color: var(--dourado); font-weight: 600; letter-spacing: .04em; }
+.titulo-cap {
+font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 400;
+font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.15; margin: .4rem 0 1.4rem; color: var(--texto);
+}
+.divider { width: 80px; height: 1px; background: rgba(176,138,79,.6); margin: 2.2rem auto; border: 0; }
+.magic-btn {
+font-family: 'Jost', system-ui, sans-serif; display: inline-flex; align-items: center; gap: .5rem;
+padding: 12px 22px; border-radius: 999px; border: 1px solid var(--dourado); background: transparent;
+color: var(--accent-text); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem;
+cursor: pointer; transition: background .3s ease;
+}
+.magic-btn:hover { background: rgba(176,138,79,.14); }
+.magic-box {
+display: none; position: relative; text-align: left; margin: 1.4rem auto 0; max-width: 480px;
+background: #FFFDF7; border-left: 3px solid var(--dourado); border-radius: 0 14px 14px 0;
+padding: 22px 26px; box-shadow: 0 8px 22px rgba(58,50,41,.08);
+font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.25rem; color: var(--texto-suave);
+}
+.magic-box.aberto { display: block; animation: subir .6s ease both; }
+.magic-wrap { text-align: center; }
+.dica-palavra { display: none; }
+.dica-palavra.mostrar { display: block; animation: subir .5s ease both; }
+.bloco-destaque {
+text-align: left; margin: 2rem 0; padding: 1.3rem 1.4rem;
+background: rgba(244,237,225,.8); border-left: 3px solid var(--dourado); border-radius: 0 12px 12px 0;
+}
+.bloco-destaque .etiqueta { display: block; margin-bottom: .6rem; }
+.em-dest { font-style: italic; color: var(--accent-text); font-size: 1.25rem; }
+.cartao-texto p { text-align: left; }
+.centro-texto p { text-align: center; }
+
+/* Fotos */
+.photo {
+background: #fff; padding: 12px; border-radius: 18px;
+border: 1px solid rgba(176,138,79,.35); box-shadow: 0 14px 34px rgba(58,50,41,.1);
+margin: 2rem auto; max-width: 420px; position: relative;
+}
+.photo img {
+display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+border-radius: 12px; background: var(--creme);
+}
+.photo figcaption {
+margin-top: .8rem; text-align: center;
+font-family: 'Jost', system-ui, sans-serif; font-size: .7rem;
+letter-spacing: .22em; text-transform: uppercase; color: var(--texto-suave);
+padding-bottom: .2rem;
+}
+.ph-missing {
+display: none; width: 100%; aspect-ratio: 4 / 5; border-radius: 12px;
+background: repeating-linear-gradient(135deg, #F4EDE1 0 14px, #EFE6D5 14px 28px);
+align-items: center; justify-content: center; text-align: center;
+font-family: 'Jost', system-ui, sans-serif; font-size: .7rem;
+letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave);
+padding: 1rem;
+}
+.photo.missing img { display: none; }
+.photo.missing .ph-missing { display: flex; }
+.photo.missing { background: #fbf7f0; }
+
+/* Enigmas */
+.capitulo { position: relative; }
+.capitulo .etiqueta-dourada { display: block; margin-bottom: .4rem; }
+.enigma-form { margin: 1.6rem auto 0; max-width: 460px; }
+.enigma-pergunta {
+font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.5rem, 5vw, 2rem);
+line-height: 1.3; margin: .4rem 0 0; color: var(--texto); font-weight: 500;
+}
+.campo { display: flex; flex-direction: column; gap: .5rem; text-align: left; }
+.campo label { font-family: 'Jost', system-ui, sans-serif; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave); }
+.campo input {
+font: inherit; font-size: 1.15rem; padding: .85rem 1rem; min-height: 50px;
+border-radius: 12px; border: 1px solid rgba(176,138,79,.45);
+background: #fffdf8; color: var(--texto); width: 100%;
+}
+.campo input:focus { border-color: var(--dourado); outline: none; box-shadow: 0 0 0 3px rgba(176,138,79,.18); }
+.campo input.erro { animation: shake .45s ease; border-color: #b5654a; }
+.campo-linha { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: .9rem; justify-content: center; }
+.feedback {
+min-height: 1.6rem; margin: .9rem 0 0; font-style: italic; text-align: center;
+color: var(--texto-suave); font-size: 1.05rem;
+}
+.feedback.certo { color: var(--accent-text); font-style: normal; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; }
+.dica {
+display: none; margin: 1.2rem auto 0; max-width: 460px; text-align: left;
+font-style: italic; padding: .9rem 1.1rem; border-left: 3px solid var(--dourado);
+background: rgba(244,237,225,.6); border-radius: 0 10px 10px 0; font-size: 1.08rem;
+}
+.dica.mostrar { display: block; animation: subir .5s ease both; }
+
+.revelado {
+display: none; margin-top: 2rem; text-align: center;
+}
+.capitulo.open .enigma-form { display: none; }
+.capitulo.open .revelado { display: block; }
+.capitulo.open .enigma-pergunta { color: var(--accent-text); }
+.capitulo.open .dica { display: none !important; }
+.revelado > * { opacity: 0; transform: translateY(16px); }
+.capitulo.open .revelado > * { animation: subir .9s ease forwards; }
+.capitulo.open .revelado > *:nth-child(1) { animation-delay: .1s; }
+.capitulo.open .revelado > *:nth-child(2) { animation-delay: .25s; }
+.capitulo.open .revelado > *:nth-child(3) { animation-delay: .4s; }
+.capitulo.open .revelado > *:nth-child(4) { animation-delay: .55s; }
+.capitulo.open .revelado > *:nth-child(5) { animation-delay: .7s; }
+.capitulo.open .revelado > *:nth-child(6) { animation-delay: .85s; }
+.capitulo.open .revelado > *:nth-child(7) { animation-delay: 1s; }
+.capitulo.open .revelado > *:nth-child(8) { animation-delay: 1.15s; }
+.capitulo.open .revelado > *:nth-child(9) { animation-delay: 1.3s; }
+.capitulo.open .revelado > *:nth-child(10) { animation-delay: 1.45s; }
+.proximo { margin-top: 2.2rem; }
+.proximo-wrap { text-align: center; }
+.fotos-duplas { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) { .fotos-duplas { grid-template-columns: 1fr 1fr; } }
+.fotos-duplas .photo { margin: 0; max-width: none; }
+
+/* Carta final */
+#cartaBloqueio { text-align: center; }
+#carta { display: none; text-align: left; }
+#carta.aberta { display: block; }
+#carta.aberta .carta-anim { animation: subir .9s ease both; }
+.carta-titulo { text-align: center; }
+.carta p { text-align: left; font-size: 1.2rem; }
+@media (min-width: 640px) { .carta p { text-align: justify; } }
+.bloco-biblico {
+text-align: center; margin: 2.4rem 0; padding: 1.4rem 0;
+border-top: 1px solid var(--dourado-claro); border-bottom: 1px solid var(--dourado-claro);
+}
+.bloco-biblico p { text-align: center; margin: .4rem 0; font-size: 1.05rem; }
+.bloco-biblico strong { font-family: 'Jost', system-ui, sans-serif; font-weight: 500; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+.bloco-biblico a { color: var(--accent-text); font-family: 'Jost', system-ui, sans-serif; font-size: .75rem; letter-spacing: .1em; }
+.fecho { text-align: center; margin-top: 2rem; }
+.fecho p { text-align: center; }
+.ornamento { color: var(--dourado); font-size: 1.6rem; display: block; margin: 0 auto .8rem; }
+
+/* Rodapé */
+footer.rodape {
+text-align: center; padding: 2.5rem 1rem calc(6rem + env(safe-area-inset-bottom));
+font-family: 'Jost', system-ui, sans-serif; font-size: .72rem;
+letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave);
+}
+
+/* Animações */
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes shake {
+0%,100% { transform: translateX(0); }
+20% { transform: translateX(-7px); }
+40% { transform: translateX(6px); }
+60% { transform: translateX(-4px); }
+80% { transform: translateX(3px); }
+}
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.visivel { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+.reveal { opacity: 1; transform: none; }
+.revelado > * { opacity: 1; transform: none; }
+}
+@media (max-width: 480px) {
+body { font-size: 1.08rem; }
+section.bloco { padding-top: 4.5rem; }
+.enigma-form { max-width: 100%; }
+.centro p { text-align: left; }
+.campo-linha .pilula { width: 100%; }
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="capa" role="dialog" aria-modal="true" aria-labelledby="nomesCapa">
+<span class="etiqueta etiqueta-dourada data">27 · 12 · 2026</span>
+<h1 class="nomes" id="nomesCapa">Gustavo &amp; Melissa</h1>
+<p class="sub">Dois anos de história. Uma vida inteira pela frente.</p>
+<button type="button" class="pilula cheio" id="btnComecar">Começar nossa história</button>
+<p class="nota">com som — te amo tanto que nem sei ♪</p>
+</div>
+
+<nav id="hud" aria-label="Progresso da história">
+<button type="button" data-alvo="prologo" aria-label="Prólogo"></button>
+<button type="button" data-alvo="cap1" aria-label="Capítulo 1"></button>
+<button type="button" data-alvo="cap2" aria-label="Capítulo 2"></button>
+<button type="button" data-alvo="cap3" aria-label="Capítulo 3"></button>
+<button type="button" data-alvo="cap4" aria-label="Capítulo 4"></button>
+<button type="button" data-alvo="cap5" aria-label="Capítulo 5"></button>
+<button type="button" data-alvo="cap6" aria-label="Capítulo 6"></button>
+<button type="button" data-alvo="carta" aria-label="Carta final"></button>
+</nav>
+
+<div id="musica" role="group" aria-label="Controle de música">
+<button type="button" id="btnMusica" aria-label="Tocar música" aria-pressed="false">♪</button>
+<input type="range" id="volume" min="0" max="1" step="0.01" value="0.5" aria-label="Volume da música">
+</div>
+<audio id="bgm" src="te-amo-tanto-que-nem-sei.mp3" loop preload="auto"></audio>
+
+<main>
+
+<!-- PRÓLOGO -->
+<section class="bloco centro" id="prologo">
+<span class="etiqueta etiqueta-dourada reveal">Prólogo</span>
+<h2 class="titulo reveal">Tudo começou com uma mensagem.</h2>
+<div class="dm-cartao reveal">
+<div class="dm-cabecalho">
+<span class="dm-avatar" aria-hidden="true">G</span>
+<div class="dm-titulo">
+<span class="etiqueta etiqueta-dourada">Mensagem no Direct</span>
+<span class="dm-sub">Instagram</span>
+</div>
+</div>
+<div class="dm-corpo">
+<div class="dm-balao">Eu queria continuar com a corrente de curtidas, mas to com medo de entrar no seu perfil de novo e apaixonar.</div>
+<span class="dm-enviada">Enviada</span>
+</div>
+</div>
+<p class="dm-legenda reveal">a mensagem que começou tudo</p>
+<hr class="divider reveal">
+<div class="cartao-texto reveal">
+<p>Eu li e reli aquela mensagem umas dez vezes antes de apertar enviar. Era boba, era meio sem sentido — e foi a melhor coisa que eu já escrevi na minha vida.</p>
+<p>Naquele dia a gente começou oficialmente. De lá pra cá não foi só namoro: foi apelido bobo, foi viagem, foi rotina, foi você me fazendo rir até nos dias em que eu não tava bem.</p>
+<p>Este presente aqui não é só pra ler. Você vai ter que desvendar. São seis capítulos, cada um com um enigma: você acerta, o capítulo se abre e aparece uma foto nossa com um pedacinho do que eu guardo de você.</p>
+<p class="em-dest" style="text-align:center">Respira fundo, linda. A subida começa agora. ♡</p>
+</div>
+<hr class="divider reveal">
+<div class="reveal" style="margin-top:1.5rem">
+<button type="button" class="discreto" data-ir="cap1">Ir para o Capítulo 01 →</button>
+</div>
+</section>
+
+<!-- CAPÍTULO 01 -->
+<section class="bloco capitulo" id="cap1" data-cap="1" data-respostas="27/12/2024|27/12/24|27-12-2024|27 de dezembro de 2024|27 de dezembro|27122024|27/12">
+<span class="etiqueta etiqueta-dourada">Capítulo 01</span>
+<span class="badge">27/12/2024</span>
+<h2 class="enigma-pergunta">Quando nossa história começou oficialmente?</h2>
+<div class="enigma-form">
+<form class="form-enigma" novalidate>
+<div class="campo">
+<label for="r1">Sua resposta</label>
+<input id="r1" name="resposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+</div>
+<div class="campo-linha">
+<button type="submit" class="pilula cheio">Desvendar</button>
+<button type="button" class="pilula btn-dica">Preciso de uma dica</button>
+</div>
+<p class="feedback" role="status" aria-live="polite"></p>
+<p class="dica dica-palavra">Dezembro</p>
+</form>
+</div>
+<div class="revelado">
+<p class="etiqueta etiqueta-dourada" style="margin-bottom:1rem">Você desvendou</p>
+<figure class="photo">
+<img src="01-inicio.jpg" alt="Foto do começo da nossa história" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">01-inicio.jpg</div>
+<figcaption>O começo de tudo</figcaption>
+</figure>
+<h3 class="titulo-cap">O dia em que a corrente de curtidas valeu a <span class="hl">PENA</span></h3>
+<div class="cartao-texto">
+<p>Eu tinha medo de entrar no seu perfil de novo e me apaixonar. Entrei mesmo assim. E, pra minha sorte, você respondeu.</p>
+<p>Naquele dia a gente virou oficial. E foi a melhor coisa que já me aconteceu — porque virou rotina, virou viagem, virou você me chamando de lindo e eu te chamando de linda.</p>
+<p class="em-dest" style="text-align:center">O dia em que eu pude, pela primeira vez, te chamar de <span class="hl">MINHA NAMORADA</span>.</p>
+</div>
+<div class="magic-wrap">
+<button type="button" class="magic-btn" aria-expanded="false" aria-controls="m1">✨ Ver mensagem especial</button>
+<div class="magic-box" id="m1">Eu nunca fui bom em falar o que eu sinto. Aí te mandei uma mensagem meio ridícula, apertando enviar com o coração na boca — e olha só onde a gente foi parar. ♡</div>
+</div>
+<div class="proximo-wrap proximo"><button type="button" class="discreto btn-prox" data-ir="cap2">Próximo capítulo →</button></div>
+</div>
+</section>
+
+<!-- CAPÍTULO 02 -->
+<section class="bloco capitulo" id="cap2" data-cap="2" data-respostas="Freitas Gugu|Freitas|Gugu">
+<span class="etiqueta etiqueta-dourada">Capítulo 02</span>
+<span class="badge">Nosso apelido</span>
+<h2 class="enigma-pergunta">Qual apelido você usa para me chamar quando quer fazer graça?</h2>
+<div class="enigma-form">
+<form class="form-enigma" novalidate>
+<div class="campo">
+<label for="r2">Sua resposta</label>
+<input id="r2" name="resposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+</div>
+<div class="campo-linha">
+<button type="submit" class="pilula cheio">Desvendar</button>
+<button type="button" class="pilula btn-dica">Preciso de uma dica</button>
+</div>
+<p class="feedback" role="status" aria-live="polite"></p>
+<p class="dica dica-palavra">Sobrenome</p>
+</form>
+</div>
+<div class="revelado">
+<p class="etiqueta etiqueta-dourada" style="margin-bottom:1rem">Você desvendou</p>
+<div class="fotos-duplas">
+<figure class="photo">
+<img src="02-risos.jpg" alt="Momento de risos juntos" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">02-risos.jpg</div>
+<figcaption>Risos fáceis</figcaption>
+</figure>
+<figure class="photo">
+<img src="03-carinho.jpg" alt="Momento de carinho" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">03-carinho.jpg</div>
+<figcaption>Carinho de sempre</figcaption>
+</figure>
+</div>
+<h3 class="titulo-cap">Só você me chama de <span class="hl">FREITAS GUGU</span></h3>
+<div class="cartao-texto">
+<p>Você me chama de lindo, eu te chamo de linda. Até aí a gente está bem resolvido.</p>
+<p>Aí você inventou de me chamar de Freitas Gugu — e só você consegue fazer isso soar bonito. Quando eu escuto esse apelido, já sei que vem risada.</p>
+<p class="em-dest" style="text-align:center">E tem o beijo no pé: eu continuo tentando, você continua não deixando. É a nossa briga mais longa e eu não pretendo desistir dela tão cedo. ♡</p>
+</div>
+<div class="magic-wrap">
+<button type="button" class="magic-btn" aria-expanded="false" aria-controls="m2">✨ Ver mensagem especial</button>
+<div class="magic-box" id="m2">Se um dia eu reclamar de ser chamado de Freitas Gugu, pode me internar. Pode me chamar assim pelo resto da vida.</div>
+</div>
+<div class="proximo-wrap proximo"><button type="button" class="discreto btn-prox" data-ir="cap3">Próximo capítulo →</button></div>
+</div>
+</section>
+
+<!-- CAPÍTULO 03 -->
+<section class="bloco capitulo" id="cap3" data-cap="3" data-respostas="Morro do Gavião|Morro do Gaviao|Gavião|Gaviao|Ribeirão Claro|Ribeirao Claro|Morro do Gaviao Ribeirao Claro">
+<span class="etiqueta etiqueta-dourada">Capítulo 03</span>
+<span class="badge">Ribeirão Claro · PR</span>
+<h2 class="enigma-pergunta">Onde aconteceu nosso pedido de noivado?</h2>
+<div class="enigma-form">
+<form class="form-enigma" novalidate>
+<div class="campo">
+<label for="r3">Sua resposta</label>
+<input id="r3" name="resposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+</div>
+<div class="campo-linha">
+<button type="submit" class="pilula cheio">Desvendar</button>
+<button type="button" class="pilula btn-dica">Preciso de uma dica</button>
+</div>
+<p class="feedback" role="status" aria-live="polite"></p>
+<p class="dica dica-palavra">Ribeirão</p>
+</form>
+</div>
+<div class="revelado">
+<p class="etiqueta etiqueta-dourada" style="margin-bottom:1rem">Você desvendou</p>
+<div class="fotos-duplas">
+<figure class="photo">
+<img src="05-ribeirao-claro.jpg" alt="Vista de Ribeirão Claro" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">05-ribeirao-claro.jpg</div>
+<figcaption>Ribeirão Claro</figcaption>
+</figure>
+<figure class="photo">
+<img src="06-noivado-pedido.jpg" alt="Momento do pedido de noivado" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">06-noivado-pedido.jpg</div>
+<figcaption>Morro do Gavião · 29 de agosto de 2026</figcaption>
+</figure>
+</div>
+<div class="script" style="font-size:clamp(2.2rem,7vw,3.2rem);margin:1rem 0 1.4rem">A vista sempre vale a subida.</div>
+<div class="cartao-texto">
+<p>Lembra daquele dia em Ribeirão Claro? A subida não foi fácil. Foram muitos passos, um caminho desafiador e uma ansiedade enorme para chegar ao momento que eu tinha preparado com tanto carinho.</p>
+<p>Mas, quando chegamos lá em cima, encontramos uma vista que parecia um paraíso. E, naquele lugar, eu tive a oportunidade de fazer uma das perguntas mais importantes da minha vida.</p>
+<p>Eu quero que a nossa vida seja assim. Sei que ainda teremos muitas subidas, desafios, momentos difíceis e obstáculos. Mas quero enfrentar cada um deles do seu lado.</p>
+<div class="bloco-destaque">
+<span class="etiqueta etiqueta-dourada">A parábola da subida</span>
+<p>Todos os desafios que enfrentamos e ainda vamos enfrentar são como o Morro do Gavião. Às vezes a subida é difícil, cansativa, e parece que não vai terminar. Mas, quando superamos os obstáculos e chegamos ao topo, encontramos algo tão bonito que percebemos que todo o esforço valeu a pena.</p>
+<p>É por isso que eu quero enfrentar todas as próximas subidas com você. Porque não importa o tamanho do desafio: quero que a recompensa seja sempre chegar ao topo segurando a sua mão.</p>
+</div>
+<p class="em-dest" style="text-align:center">E eu quero chegar a todos os próximos topos segurando sua mão.</p>
+</div>
+<div class="proximo-wrap proximo"><button type="button" class="discreto btn-prox" data-ir="cap4">Próximo capítulo →</button></div>
+</div>
+</section>
+
+<!-- CAPÍTULO 04 -->
+<section class="bloco capitulo" id="cap4" data-cap="4" data-respostas="29/08/2026|29/08/26|29-08-2026|29 de agosto de 2026|29 de agosto|29082026">
+<span class="etiqueta etiqueta-dourada">Capítulo 04</span>
+<span class="badge">29/08/2026</span>
+<h2 class="enigma-pergunta">Qual foi a data do nosso noivado?</h2>
+<div class="enigma-form">
+<form class="form-enigma" novalidate>
+<div class="campo">
+<label for="r4">Sua resposta</label>
+<input id="r4" name="resposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+</div>
+<div class="campo-linha">
+<button type="submit" class="pilula cheio">Desvendar</button>
+<button type="button" class="pilula btn-dica">Preciso de uma dica</button>
+</div>
+<p class="feedback" role="status" aria-live="polite"></p>
+<p class="dica dica-palavra">Agosto</p>
+</form>
+</div>
+<div class="revelado">
+<p class="etiqueta etiqueta-dourada" style="margin-bottom:1rem">Você desvendou</p>
+<div class="fotos-duplas">
+<figure class="photo">
+<img src="07-noivado-familia.jpg" alt="A família reunida no noivado" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">07-noivado-familia.jpg</div>
+<figcaption>A família dela, junto da gente</figcaption>
+</figure>
+<figure class="photo">
+<img src="08-noivado-nos.jpg" alt="Nós dois noivos" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">08-noivado-nos.jpg</div>
+<figcaption>Nós dois, noivos</figcaption>
+</figure>
+</div>
+<h3 class="titulo-cap">O dia em que você disse <span class="hl">SIM</span></h3>
+<div class="cartao-texto">
+<p>Eu preparei aquele dia por muito tempo. Escolhi o lugar, combinei tudo com a sua família e pedi pra Jeová que desse certo — mas o nervosismo foi do mesmo tamanho do cuidado.</p>
+<p>Eu lembro de cada parte: do caminho, do meu coração acelerado, da vista lá de cima e de finalmente te fazer aquela pergunta.</p>
+<p>A sua família estava ali com a gente, participando de cada minuto — e eu não poderia ter escolhido companhia melhor.</p>
+<p class="em-dest" style="text-align:center">Desde aquele dia você é minha noiva. E eu virei o homem mais feliz do Morro do Gavião.</p>
+</div>
+<div class="magic-wrap">
+<button type="button" class="magic-btn" aria-expanded="false" aria-controls="m4">✨ Ver mensagem especial</button>
+<div class="magic-box" id="m4">Eu passei o resto do dia tentando disfarçar que estava com o coração na mão. Acho que não disfarcei muito bem.</div>
+</div>
+<div class="proximo-wrap proximo"><button type="button" class="discreto btn-prox" data-ir="cap5">Próximo capítulo →</button></div>
+</div>
+</section>
+
+<!-- CAPÍTULO 05 -->
+<section class="bloco capitulo" id="cap5" data-cap="5" data-respostas="74|setenta e quatro|setenta e 4|casa 74|numero 74">
+<span class="etiqueta etiqueta-dourada">Capítulo 05</span>
+<span class="badge">Nossa casa</span>
+<h2 class="enigma-pergunta">Qual será o número da nossa casa?</h2>
+<div class="enigma-form">
+<form class="form-enigma" novalidate>
+<div class="campo">
+<label for="r5">Sua resposta</label>
+<input id="r5" name="resposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+</div>
+<div class="campo-linha">
+<button type="submit" class="pilula cheio">Desvendar</button>
+<button type="button" class="pilula btn-dica">Preciso de uma dica</button>
+</div>
+<p class="feedback" role="status" aria-live="polite"></p>
+<p class="dica dica-palavra">Endereço</p>
+</form>
+</div>
+<div class="revelado">
+<p class="etiqueta etiqueta-dourada" style="margin-bottom:1rem">Você desvendou</p>
+<figure class="photo">
+<img src="09-sonhos-futuro.jpg" alt="Sonhos para o futuro" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">09-sonhos-futuro.jpg</div>
+<figcaption>O que ainda vamos construir</figcaption>
+</figure>
+<h3 class="titulo-cap">A casa <span class="hl">74</span></h3>
+<div class="cartao-texto">
+<p>Ainda não é nossa, mas eu já penso nela o tempo todo: a porta de entrada, o cheiro de café no domingo, a mesa onde a gente vai ficar conversando depois do almoço.</p>
+<p>E tem o casamento. Se dependesse da minha ansiedade, já seria amanhã. O terno azul-marinho está praticamente escolhido, a camisa branca também, a gravata pérola... só falta a noiva chegar ao altar.</p>
+<p class="em-dest" style="text-align:center">Mas o importante é que seja do jeito certo: com o coração feliz, no nosso tempo. 2027 está logo aí — e um Freitas um pouquinho ansioso vai estar lá, te esperando. ♡</p>
+</div>
+<div class="magic-wrap">
+<button type="button" class="magic-btn" aria-expanded="false" aria-controls="m5">✨ Ver mensagem especial</button>
+<div class="magic-box" id="m5">Eu não quero só o dia do casamento. Eu quero a parte chata também: a rotina, o domingo à tarde, o cansaço, o almoço requentado. Tudo isso vale a pena se for com você.</div>
+</div>
+<div class="proximo-wrap proximo"><button type="button" class="discreto btn-prox" data-ir="cap6">Próximo capítulo →</button></div>
+</div>
+</section>
+
+<!-- CAPÍTULO 06 -->
+<section class="bloco capitulo" id="cap6" data-cap="6" data-respostas="Brotas|Brotas SP|Brotas Sao Paulo">
+<span class="etiqueta etiqueta-dourada">Capítulo 06</span>
+<span class="badge">Nossa viagem</span>
+<h2 class="enigma-pergunta">Qual cidade marcou uma das nossas viagens mais especiais?</h2>
+<div class="enigma-form">
+<form class="form-enigma" novalidate>
+<div class="campo">
+<label for="r6">Sua resposta</label>
+<input id="r6" name="resposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+</div>
+<div class="campo-linha">
+<button type="submit" class="pilula cheio">Desvendar</button>
+<button type="button" class="pilula btn-dica">Preciso de uma dica</button>
+</div>
+<p class="feedback" role="status" aria-live="polite"></p>
+<p class="dica dica-palavra">Interior</p>
+</form>
+</div>
+<div class="revelado">
+<p class="etiqueta etiqueta-dourada" style="margin-bottom:1rem">Você desvendou</p>
+<figure class="photo">
+<img src="04-brotas.jpg" alt="Paisagem de Brotas" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">04-brotas.jpg</div>
+<figcaption>Brotas · uma das nossas viagens mais especiais</figcaption>
+</figure>
+<h3 class="titulo-cap"><span class="hl">BROTAS</span> — e eu olhando pra você o tempo todo</h3>
+<div class="cartao-texto">
+<p>Brotas foi uma das nossas viagens mais especiais. Te olhei algumas vezes naquele dia e tive a certeza de que é do seu lado que eu quero estar em todos os lugares.</p>
+<p>Brotas, pra mim, é isso: não é sobre o lugar, é sobre quem está do meu lado. E era você.</p>
+<p>Se eu pudesse escolher de novo, escolheria. E continuaria escolhendo você em cada paisagem que a gente ainda vai ver.</p>
+</div>
+<div class="magic-wrap">
+<button type="button" class="magic-btn" aria-expanded="false" aria-controls="m6">✨ Ver mensagem especial</button>
+<div class="magic-box" id="m6">Da próxima viagem você escreve o roteiro. Eu só quero a cadeira do seu lado.</div>
+</div>
+<div class="proximo-wrap proximo"><button type="button" class="discreto btn-prox" data-ir="carta">Próximo capítulo →</button></div>
+</div>
+</section>
+
+<!-- CARTA FINAL -->
+<section class="bloco" id="carta">
+<div id="cartaBloqueio">
+<span class="etiqueta etiqueta-dourada">Carta final</span>
+<span class="ornamento">✦</span>
+<p>A carta final só se abre depois que os seis capítulos forem desvendados.</p>
+<p class="etiqueta" id="contadorCarta" aria-live="polite">Faltam 6 capítulos.</p>
+</div>
+<div id="cartaConteudo">
+<div class="carta-anim">
+<p class="etiqueta etiqueta-dourada carta-titulo" style="margin-bottom:1rem">Carta final</p>
+<span class="badge">27/12/2026</span>
+<figure class="photo">
+<img src="10-espiritualidade.jpg" alt="Nossa fé e nosso chão" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">10-espiritualidade.jpg</div>
+<figcaption>Nossa fé, nosso chão</figcaption>
+</figure>
+<div class="script carta-titulo" style="font-size:clamp(2.2rem,7vw,3.2rem);margin:1rem 0 1.6rem">Obrigado por me aproximar ainda mais de Jeová</div>
+<div class="carta">
+<p>Linda, existe uma coisa que talvez eu nunca consiga agradecer o suficiente.</p>
+<p>Quando olho para o homem que sou hoje, percebo o quanto sua presença teve importância na minha vida. Você me ajudou a crescer, a olhar com mais carinho para as coisas espirituais e a querer ser alguém melhor.</p>
+<p>Admiro sua força, sua alegria, seu carinho e a maneira como você continua escolhendo fazer o que é certo, mesmo quando a vida não apresenta os melhores exemplos. Isso me ensina muito mais do que você imagina.</p>
+<p>Obrigado por me incentivar, por caminhar comigo e por me ajudar a fortalecer algo que considero o mais precioso da minha vida: minha amizade com Jeová.</p>
+<p>Não quero que nossa história seja apenas sobre duas pessoas que se amam. Quero que seja sobre duas pessoas que ajudam uma à outra a se aproximar cada vez mais de Jeová.</p>
+<p>Quero continuar aprendendo com você, apoiando você e construindo uma família em que nossa espiritualidade seja a base de tudo.</p>
+<p>Obrigado por ser minha linda, minha companheira e uma das pessoas que mais me inspiram a ser um homem melhor.</p>
+</div>
+<p class="script" style="text-align:center;font-size:2rem;margin:1.2rem 0 .6rem">Com todo meu amor, seu gatinho.</p>
+<p class="em-dest" style="text-align:center;font-size:1.1rem;margin:0 0 1.6rem">Quero que nossa família tenha Jeová no centro. Que continuemos orando juntos, fortalecendo nossa amizade com ele e caminhando lado a lado, independentemente das subidas que encontrarmos.</p>
+<div class="bloco-biblico">
+<p><strong>Eclesiastes 4:9–12</strong></p>
+<p>Fala de dois que juntos são mais fortes do que um — e do cordão tríplice, que não se rompe facilmente.</p>
+<p><strong>Colossenses 3:14</strong></p>
+<p>Apresenta o amor como o “vínculo perfeito de união”.</p>
+<p><a href="https://www.jw.org/pt/" target="_blank" rel="noopener">jw.org</a> · <a href="https://wol.jw.org/pt/" target="_blank" rel="noopener">wol.jw.org</a></p>
+</div>
+<figure class="photo">
+<img src="11-foto-final.jpg" alt="Nós dois" loading="lazy" onerror="this.closest('.photo').classList.add('missing')">
+<div class="ph-missing">11-foto-final.jpg</div>
+<figcaption>Nós. ♡</figcaption>
+</figure>
+<div class="fecho">
+<p class="etiqueta etiqueta-dourada">27 DE DEZEMBRO DE 2026</p>
+<p class="script" style="font-size:clamp(2.4rem,8vw,3.6rem);margin:.8rem 0">Dois anos de história. Uma vida inteira pela frente.</p>
+<p>Que nunca nos falte amor para cuidar um do outro, humildade para aprender, força para enfrentar as subidas e fé para manter Jeová no centro da nossa vida.</p>
+<p class="script" style="font-size:2.2rem">Eu escolheria você novamente.</p>
+<p class="em-dest" style="text-align:center">Hoje, amanhã e em cada novo capítulo da nossa história.</p>
+<p class="etiqueta" style="margin:1.4rem 0">GUSTAVO &amp; MELISSA</p>
+<button type="button" class="pilula" id="btnRever">Rever desde o começo</button>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="rodape">Gustavo &amp; Melissa · 27.12.2026</footer>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'gm-2anos-v1';
+  var CHAVE_PROGRESSO = 'desbloqueados';
+
+  // Respostas ficam apenas em data-attributes, nunca em texto visível.
+  function normalizar(texto) {
+    return String(texto || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  function lerEstado() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return Array.isArray(obj[CHAVE_PROGRESSO]) ? obj[CHAVE_PROGRESSO] : [];
+    } catch (e) { return []; }
+  }
+  function salvarEstado(lista) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ desbloqueados: lista }));
+    } catch (e) {}
+  }
+
+  var caps = Array.prototype.slice.call(document.querySelectorAll('.capitulo'));
+  var desbloqueados = lerEstado();
+
+  var musica = document.getElementById('bgm');
+  var btnMusica = document.getElementById('btnMusica');
+  var volume = document.getElementById('volume');
+  var capa = document.getElementById('capa');
+  var btnComecar = document.getElementById('btnComecar');
+  var hud = document.getElementById('hud');
+  var painelMusica = document.getElementById('musica');
+  var carta = document.getElementById('carta');
+  var cartaBloqueio = document.getElementById('cartaBloqueio');
+  var cartaConteudo = document.getElementById('cartaConteudo');
+  var contador = document.getElementById('contadorCarta');
+  var hudBotoes = Array.prototype.slice.call(hud.querySelectorAll('button'));
+  var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  musica.volume = 0.5;
+  musica.addEventListener('error', function () {
+    btnMusica.disabled = true;
+    btnMusica.setAttribute('aria-label', 'Música indisponível');
+  });
+
+  function rolar(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function capituloAberto(id) {
+    return desbloqueados.indexOf(id) !== -1;
+  }
+
+  function abrirCapitulo(sec, animar) {
+    sec.classList.add('open');
+    var form = sec.querySelector('.enigma-form');
+    if (!animar && form) form.style.display = 'none';
+  }
+
+  function atualizarProgresso() {
+    var total = caps.length;
+    var feitos = caps.filter(function (c) { return capituloAberto(c.id); }).length;
+    var restam = total - feitos;
+    if (restam === 0) {
+      contador.textContent = '';
+      abrirCarta(true);
+    } else if (restam === 1) {
+      contador.textContent = 'Falta apenas 1 capítulo.';
+    } else {
+      contador.textContent = 'Faltam ' + restam + ' capítulos.';
+    }
+    hudBotoes.forEach(function (b) {
+      var alvo = b.getAttribute('data-alvo');
+      var desv = alvo === 'prologo' || alvo === 'carta' ? (alvo === 'prologo' ? true : feitos === total) : capituloAberto(alvo);
+      b.classList.toggle('desvendado', desv);
+      b.classList.toggle('bloqueado', !desv);
+      b.disabled = !desv;
+    });
+    var label = document.getElementById('btnComecar');
+    if (desbloqueados.length > 0) label.textContent = 'Continuar nossa história';
+  }
+
+  function abrirCarta(animar) {
+    carta.classList.remove('bloqueada');
+    cartaBloqueio.style.display = 'none';
+    cartaConteudo.style.display = 'block';
+    cartaConteudo.querySelector('.carta-anim').style.display = '';
+    if (animar) {
+      cartaConteudo.style.display = 'block';
+      cartaConteudo.querySelector('.carta-anim').classList.remove('carta-anim');
+      void cartaConteudo.offsetWidth;
+      var bloco = cartaConteudo.querySelector('.carta-anim, div');
+    }
+    carta.classList.add('aberta');
+    if (animar) {
+      var inner = cartaConteudo;
+      inner.style.animation = reduzir ? 'none' : 'subir .9s ease both';
+    }
+  }
+
+  function bloquearCarta() {
+    cartaBloqueio.style.display = '';
+    cartaConteudo.style.display = 'none';
+  }
+
+  function restaurar() {
+    caps.forEach(function (sec) {
+      if (capituloAberto(sec.id)) abrirCapitulo(sec, false);
+    });
+    if (desbloqueados.length === caps.length) {
+      carta.classList.add('aberta');
+      cartaBloqueio.style.display = 'none';
+      cartaConteudo.style.display = 'block';
+    } else {
+      carta.classList.remove('aberta');
+      cartaBloqueio.style.display = '';
+      cartaConteudo.style.display = 'none';
+    }
+    atualizarProgresso();
+  }
+
+  function marcarAberto(id) {
+    if (!capituloAberto(id)) {
+      desbloqueados.push(id);
+      salvarEstado(desbloqueados);
+    }
+  }
+
+  // Formulários de enigma
+  caps.forEach(function (sec) {
+    var id = sec.id;
+    var form = sec.querySelector('.form-enigma');
+    var input = form.querySelector('input');
+    var feedback = form.querySelector('.feedback');
+    var dica = form.querySelector('.dica');
+    var btnDica = form.querySelector('.btn-dica');
+    var chaves = (sec.getAttribute('data-respostas') || '').split('|').map(normalizar);
+
+    btnDica.addEventListener('click', function () {
+      dica.classList.toggle('mostrar');
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var valor = normalizar(input.value);
+      if (!valor) return;
+      if (chaves.indexOf(valor) !== -1) {
+        feedback.textContent = 'Isso, linda. ♡';
+        feedback.classList.add('certo');
+        input.blur();
+        setTimeout(function () {
+          marcarAberto(id);
+          abrirCapitulo(sec, true);
+          atualizarProgresso();
+          if (desbloqueados.length === caps.length) {
+            setTimeout(function () { abrirCarta(true); }, 600);
+          }
+        }, 350);
+      } else {
+        feedback.classList.remove('certo');
+        feedback.textContent = 'Ainda não... respira e tenta de novo. ♡';
+        input.classList.remove('erro');
+        void input.offsetWidth;
+        input.classList.add('erro');
+        input.select();
+      }
+    });
+  });
+
+  // Mensagens especiais (começam fechadas)
+  document.querySelectorAll('.magic-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = document.getElementById(b.getAttribute('aria-controls'));
+      var aberto = !box.classList.contains('aberto');
+      box.classList.toggle('aberto', aberto);
+      b.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+  });
+
+  // Navegação "próximo" e "ir para"
+  document.querySelectorAll('[data-ir]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var alvo = b.getAttribute('data-ir');
+      var el = alvo === 'carta' ? carta : document.getElementById(alvo);
+      rolar(el);
+    });
+  });
+
+  document.getElementById('btnRever').addEventListener('click', function () {
+    rolar(document.getElementById('prologo'));
+  });
+
+  // HUD
+  hudBotoes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      var alvo = b.getAttribute('data-alvo');
+      rolar(alvo === 'carta' ? carta : document.getElementById(alvo));
+    });
+  });
+
+  // Seção ativa
+  var secoesHud = ['prologo', 'cap1', 'cap2', 'cap3', 'cap4', 'cap5', 'cap6', 'carta'];
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var id = en.target.id;
+          hudBotoes.forEach(function (b) {
+            b.classList.toggle('ativo', b.getAttribute('data-alvo') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    secoesHud.forEach(function (id) {
+      var el = id === 'carta' ? carta : document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+
+    var obsReveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('visivel'); obsReveal.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { obsReveal.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visivel'); });
+  }
+
+  // Música
+  var tocando = false;
+  function atualizarBotaoMusica() {
+    btnMusica.textContent = tocando ? '❚❚' : '♪';
+    btnMusica.setAttribute('aria-label', tocando ? 'Pausar música' : 'Tocar música');
+    btnMusica.setAttribute('aria-pressed', tocando ? 'true' : 'false');
+  }
+  btnMusica.addEventListener('click', function () {
+    if (btnMusica.disabled) return;
+    if (tocando) {
+      musica.pause();
+      tocando = false;
+    } else {
+      var p = musica.play();
+      if (p && p.catch) p.catch(function () {});
+      tocando = true;
+    }
+    atualizarBotaoMusica();
+  });
+  volume.addEventListener('input', function () {
+    musica.volume = parseFloat(volume.value);
+  });
+  musica.addEventListener('play', function () { tocando = true; atualizarBotaoMusica(); });
+  musica.addEventListener('pause', function () { tocando = false; atualizarBotaoMusica(); });
+
+  // Capa
+  document.body.classList.add('locked');
+  btnComecar.addEventListener('click', function () {
+    capa.classList.add('sumir');
+    document.body.classList.remove('locked');
+    hud.classList.add('visivel');
+    painelMusica.classList.add('visivel');
+    var p = musica.play();
+    if (p && p.catch) p.catch(function () {});
+    tocando = !musica.paused;
+    atualizarBotaoMusica();
+    setTimeout(function () {
+      var proximo = caps.filter(function (c) { return !capituloAberto(c.id); })[0];
+      if (desbloqueados.length > 0 && proximo) {
+        rolar(proximo);
+      } else {
+        rolar(document.getElementById('prologo'));
+      }
+    }, reduzir ? 0 : 900);
+  });
+
+  restaurar();
+  if (desbloqueados.length > 0) btnComecar.textContent = 'Continuar nossa história';
+  atualizarBotaoMusica();
+})();
+</script>
+</body>
+</html>
